@@ -52,7 +52,7 @@ satpoint. The title id never changes. There is no other owner record, no admin k
 holder to move it. Marketplaces trade the inscription ([ÐMP](https://github.com/jonheaven/dmp/blob/main/spec.md));
 there is no ÐMaps settlement primitive.
 
-Everything built on a title — packs, content, a chosen real-world pin — is [ÐLand](../dland/spec.md), which can
+Everything built on a title — packs, content, a chosen real-world pin — is [ÐLand](https://github.com/jonheaven/dland/blob/main/protocols/dland/spec.md), which can
 change a parcel only in a transaction that spends that title (ÐLand §6).
 
 ---

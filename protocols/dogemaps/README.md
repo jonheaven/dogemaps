@@ -2,7 +2,7 @@
 
 **ÐMaps** is the first `<n>.dogemap` inscription per Dogecoin block height (or the JSON claim with `p:"Ð:MAPS"`, `op:"claim"`, `title.block_height`). Holding it is owning it. Each title has a deterministic H3 cell derived from its height.
 
-This folder is the normative ÐMaps v0.3 specification (rules apply from the first block; no activation or version split). Building *on* parcels (expansion packs, holder-gated state, *chosen* real-world pins) is **ÐLand** (`p: "Ð:LAND"`): [../dland/](../dland/).
+This folder is the normative ÐMaps v0.3 specification (rules apply from the first block; no activation or version split). Building *on* parcels (expansion packs, holder-gated state, *chosen* real-world pins) is **ÐLand** (`p: "dland"`): [jonheaven/dland](https://github.com/jonheaven/dland).
 
 - **[spec.md](spec.md)** — Normative protocol
 - **[schemas/](schemas/)** — JSON Schema for the JSON claim (aligned with §1)

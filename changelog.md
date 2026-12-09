@@ -1,5 +1,18 @@
 # Changelog
 
+## Repository split, 2026-12-09 (no protocol change)
+
+`jonheaven/dmaps` is now `jonheaven/dogemaps` and holds ÐMaps only. ÐLand, the shared state root and the HTTP API for both moved to [jonheaven/dland](https://github.com/jonheaven/dland) (`dland` is byte-for-byte what `dmaps` had: same vectors, same roots). New recursive-asset protocol: [jonheaven/drc-420](https://github.com/jonheaven/drc-420). Nothing in ÐMaps 0.3 changed; the claim and geo vectors regenerate identically.
+
+| Item | Where it is now |
+| --- | --- |
+| ÐLand spec, codec, standing, vectors | dland: `protocols/dland/` |
+| `dmaps-state/3` state root, `reference/apply.mjs`, `reference/state.mjs`, `vectors/indexer-state.json` | dland (the root covers titles and ÐLand records) |
+| `docs/INDEXING.md` | Split: the ÐMaps part (carrier, JSON profile, order, titles, reorgs) stays here; the full record set and root are in dland |
+| `docs/API.md`, `docs/openapi.yaml` | Titles routes stay here (`docs/API.md`); the full API and OpenAPI file are in dland |
+| `docs/committed-envelope.md` | dland (normative there for `build` and `anchor`); ÐMaps claims do not need it |
+| Block picture, visual renderer, collector scoring | Stay here |
+
 ## Docs and reference, 2026-11-13 (no protocol change)
 
 Nothing in ÐMaps 0.3, ÐLand 0.3, INDEXING 0.3.0 or `dmaps-state/3` changed. Every root and vector is the same. Added:
@@ -9,7 +22,7 @@ Nothing in ÐMaps 0.3, ÐLand 0.3, INDEXING 0.3.0 or `dmaps-state/3` changed. Ev
 | Block picture `dogemap-mondrian/1` ([docs/extensions/block-mondrian.md](docs/extensions/block-mondrian.md), `reference/dogemap-mondrian.mjs`, vectors in `reference/dogemap-mondrian.test.mjs`) | **Optional, non-consensus** | Bitmap's accepted visual (ordinals-wallet/bitmap-renderer's Mondrian packer and size rule), computed exactly in integers and exported as an integer-coordinate SVG, so every market shows the same picture |
 | `GET /api/land/anchors.geojson` | **Optional, derived** read view | Pins in a format any map tool reads, with no protocol surface |
 | `GET /api/dmaps/block/{height}/tx-values` | **Optional** read route | Exact koinu input for the block picture |
-| "Checking two indexers agree" ([docs/API.md](docs/API.md#checking-two-indexers-agree)) | Docs | The root comparison, spelled out as three requests |
+| "Checking two indexers agree" ([docs/API.md](https://github.com/jonheaven/dland/blob/main/docs/API.md#checking-two-indexers-agree)) | Docs | The root comparison, spelled out as three requests |
 
 Considered and left out, because each adds a knob, a fee or an off-chain authority, or conflicts with the design: footprints scaled by block size, rent, billboard or sub-lease economics, GPS proof of presence, adjacency bonuses in the rules, lat/lng anchors (H3 cells are exact and finite), requiring parent/child inscriptions (spending the title UTXO already ties changes to the holder and survives sales), and mempool-driven visuals.
 
@@ -48,7 +61,7 @@ Design pass: ÐMaps 0.3, ÐLand 0.3, INDEXING 0.3.0, `dmaps-state/3`. The questi
 
 - `dmaps-state/3` and `dmaps-checkpoint/3` replace `/2`. Every root changes, including the genesis root (`SHA-256("dmaps-state/3\nnetwork=<net>\nh3=4.2.1\n")`). An index built under 0.2 must be rebuilt from genesis.
 - Any 0.2-style JSON claim is still a claim (its extra fields are ignored). A 0.2 claim that would have failed on stake, burn, cell or `i0` may now be the title; a `.dogemap` text inscription earlier in order now wins over a later JSON claim.
-- API: removed `seal_all`, `last_change`, `cooldown_remaining` (parcel and cell), `reanchor_cooldown` and `claim_window` (status), `founder_parcel` (districts), the `stake_floor`/`burn_output` capability flags. Added `founder.derived`, holder `next`/`total`. See [docs/API.md](docs/API.md) and [docs/openapi.yaml](docs/openapi.yaml) 0.4.
+- API: removed `seal_all`, `last_change`, `cooldown_remaining` (parcel and cell), `reanchor_cooldown` and `claim_window` (status), `founder_parcel` (districts), the `stake_floor`/`burn_output` capability flags. Added `founder.derived`, holder `next`/`total`. See [docs/API.md](docs/API.md) and [docs/openapi.yaml](https://github.com/jonheaven/dland/blob/main/docs/openapi.yaml) 0.4.
 
 ### Conformance
 
